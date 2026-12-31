@@ -1,5 +1,11 @@
 /* 黑白 · blackwhite — 暗色手写小站（记忆星象馆） */
 
+@font-face {
+  font-family: "851远星夜行手写体";
+  src: url("assets/fonts/851-lakeus-night-writing.woff2") format("woff2");
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   --bg: #06070a;
