@@ -771,6 +771,7 @@
       }
       let index = 0;
       let leadGalleryUsed = false;
+      let textBeforeGallery = false;
       while (index < blocks.length) {
         const block = blocks[index];
         if (block.type === "video") {
@@ -788,7 +789,7 @@
             groupCount += 1;
             index += 1;
           }
-          if (!leadGalleryUsed && groupCount === 1 && !singleLarge) {
+          if (!leadGalleryUsed && groupCount === 1 && !singleLarge && !textBeforeGallery) {
             gallery.classList.add("memory__gallery--lead");
             leadGalleryUsed = true;
           }
@@ -798,6 +799,7 @@
         const body = make("div", "memory__body memory__body--text");
         body.appendChild(make("p", "memory__text", block.text));
         flow.appendChild(body);
+        textBeforeGallery = true;
         index += 1;
       }
     }

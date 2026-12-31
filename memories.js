@@ -55,7 +55,7 @@ window.STAR_MEMORIES = {
               "quality": "480"
             }
           ],
-          "background": ""
+          "background": "assets/notes/img-mybrk8jcks1.webp"
         }
       ],
       "order": [
@@ -68,7 +68,19 @@ window.STAR_MEMORIES = {
       "name": "稻",
       "note": "",
       "tags": [],
-      "entries": [],
+      "entries": [
+        {
+          "id": "e-myc1zjggc9n",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "assets/notes/img-myc201gx75n.webp",
+              "alt": "8740DB4875DB93B31CE7E568A3890019",
+              "large": true
+            }
+          ]
+        }
+      ],
       "notes": [
         {
           "id": "n-myaq9nnntfp",
@@ -77,12 +89,14 @@ window.STAR_MEMORIES = {
             {
               "type": "image",
               "src": "assets/notes/img-myaq9vxsh8m.webp",
-              "alt": "7575C5226267490140B293B3A44D6BA0"
+              "alt": "7575C5226267490140B293B3A44D6BA0",
+              "caption": "2024/3/10"
             },
             {
               "type": "image",
               "src": "assets/notes/img-myaq9vzwlub.webp",
-              "alt": "D432B4C0EC13272480A80E23915C9658"
+              "alt": "D432B4C0EC13272480A80E23915C9658",
+              "caption": "2025/3/10"
             }
           ],
           "background": "assets/notes/img-myaqhzr00f3.webp"
@@ -97,10 +111,11 @@ window.STAR_MEMORIES = {
               "quality": "480"
             }
           ],
-          "background": ""
+          "background": "assets/notes/img-myc0cbz4t55.webp"
         }
       ],
       "order": [
+        "e:e-myc1zjggc9n",
         "n:n-myaq9nnntfp",
         "n:n-myar3g6yfdm"
       ]
@@ -575,6 +590,53 @@ window.STAR_MEMORIES = {
       "order": []
     },
     {
+      "id": "p-mybrspowe8o",
+      "name": "君达萌",
+      "note": "",
+      "tags": [],
+      "entries": [
+        {
+          "id": "e-myc27n73hh1",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "你真的是一个很糟糕的人。吾辈忘了你如何找到吾辈，也许是吾辈日夜发的抱怨被你看见了。吾辈记得你最初对吾辈表现的关心，那是有些过头强加的关心，大概从那时吾辈心里就已经抗拒。"
+            },
+            {
+              "type": "image",
+              "src": "assets/notes/img-myc2s1nvnkg.webp",
+              "alt": "65DC8BAB7504C6A57AAE63BD3E3CFD25",
+              "caption": "稻登录吾辈QQ与其的对话。现状么，你有资格来说这样的话么。。。"
+            },
+            {
+              "type": "text",
+              "text": "你对人没有一点责任感么，吾辈不明白你为什么那样执着于要看吾辈的下身呢。隔三岔五找吾辈说的永远是这件事，或许吾辈应该果断些回绝的。吾辈也是个变态啊，吾辈就是个暴露狂，还是一个有前科的暴露狂。也许换一个别的人认真问吾辈这件事，吾辈就真答应了。不过这不是你骚扰吾辈的借口。你和稻聊天时说你是女生，和吾辈聊又说是男生，哪怕骗人也要统一口径吧？吾辈感觉你的话语里充满虚情假意。"
+            }
+          ]
+        },
+        {
+          "id": "e-myc2qzbnfih",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "assets/notes/img-myc2r6c96dw.webp",
+              "alt": "547BB0B3197EA0D40DAB1262C93E4E2A"
+            },
+            {
+              "type": "image",
+              "src": "assets/notes/img-myc2r67ms1o.webp",
+              "alt": "9C5F52E6EDE99216135B427D2D2B6CCB"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "order": [
+        "e:e-myc27n73hh1",
+        "e:e-myc2qzbnfih"
+      ]
+    },
+    {
       "id": "p-my929z0izme",
       "name": "斩立决",
       "note": "",
@@ -702,6 +764,24 @@ window.STAR_MEMORIES = {
         "e:e-myaihg8gy9l",
         "e:e-myal813dlx3"
       ]
+    },
+    {
+      "id": "p-myc0uhubt9p",
+      "name": "王玉火羽白",
+      "note": "",
+      "tags": [],
+      "entries": [],
+      "notes": [],
+      "order": []
+    },
+    {
+      "id": "p-myc2e4o2ybo",
+      "name": "白川夜子",
+      "note": "",
+      "tags": [],
+      "entries": [],
+      "notes": [],
+      "order": []
     }
   ],
   "songs": [
@@ -743,6 +823,14 @@ window.STAR_MEMORIES = {
       "artist": "マサラダ、重音テト",
       "note": "",
       "audio": "audio/カンケーガール-マサラダ、重音テト.flac",
+      "link": ""
+    },
+    {
+      "id": "s-mybzgfzxoiq",
+      "title": "からくりピエロ",
+      "artist": "40mP、初音ミク",
+      "note": "",
+      "audio": "audio/からくりピエロ-40mP、初音ミク.flac",
       "link": ""
     }
   ],

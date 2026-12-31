@@ -1212,8 +1212,12 @@ h1, h2, h3, p { margin: 0; }
 .memory__gallery--lead {
   float: left;
   clear: none;
-  max-width: calc(100% - 12px);
+  max-width: min(46%, 240px);
   margin: 2px 12px 10px 0;
+}
+
+.memory__gallery--lead .memory__caption {
+  max-width: 100%;
 }
 
 .memory__gallery > .memory__media {
