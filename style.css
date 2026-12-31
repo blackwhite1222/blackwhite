@@ -534,7 +534,6 @@ h1, h2, h3, p { margin: 0; }
 .people-index {
   margin-bottom: 20px;
   padding: 18px 20px 20px;
-  animation: rise 0.28s ease both;
 }
 
 .people-index__head {
@@ -901,11 +900,6 @@ h1, h2, h3, p { margin: 0; }
   letter-spacing: 0.05em;
 }
 
-.person-card--has-entries.is-open .person-card__name {
-  font-size: 31px;
-  letter-spacing: 0.04em;
-}
-
 .person-card--empty .person-card__head {
   display: flex;
   align-items: center;
@@ -1023,7 +1017,6 @@ h1, h2, h3, p { margin: 0; }
 .person-card__panel {
   position: relative;
   z-index: 1;
-  animation: rise 0.28s ease both;
 }
 
 .person-card.is-index-target {
@@ -2507,7 +2500,6 @@ h1, h2, h3, p { margin: 0; }
   .person-card--empty .person-card__name { font-size: 22px; }
   .person-card__name { font-size: 27px; }
   .person-card--has-entries .person-card__name { font-size: 22px; }
-  .person-card--has-entries.is-open .person-card__name { font-size: 27px; }
   .memory__body { padding: 16px 18px 18px; }
   .memory--has-image { padding: 14px 14px 16px; }
   .memory--has-image .memory__body { padding: 0; }
@@ -3205,12 +3197,26 @@ h1, h2, h3, p { margin: 0; }
 }
 
 .site-end__title {
-  transition: opacity 0.65s ease, transform 0.65s ease;
+  transition: opacity 1s ease, transform 1s ease;
+  white-space: nowrap;
+  max-width: 100%;
 }
 
 .site-end__title.is-fading {
   opacity: 0;
-  transform: translateY(6px);
+  transform: translateY(8px);
+}
+
+.brand__name,
+.topbar__meta {
+  display: inline-block;
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.brand__name.is-fading,
+.topbar__meta.is-fading {
+  opacity: 0;
+  transform: translateY(-4px);
 }
 
 .bgm-dock {
@@ -3441,7 +3447,10 @@ h1, h2, h3, p { margin: 0; }
 }
 
 .person-card {
-  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease, padding 0.32s cubic-bezier(0.22, 0.8, 0.25, 1);
+}
+.person-card__head {
+  transition: margin-bottom 0.32s cubic-bezier(0.22, 0.8, 0.25, 1), padding-bottom 0.32s cubic-bezier(0.22, 0.8, 0.25, 1);
 }
 @media (hover: hover) {
   .person-card:hover {
@@ -3456,15 +3465,6 @@ h1, h2, h3, p { margin: 0; }
 .image-viewer:not([hidden]) { animation: viewer-in 0.2s ease both; }
 .image-viewer:not([hidden]) .image-viewer__frame { animation: viewer-pop 0.24s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 
-/* 滚进视野时轻轻升起（不支持的浏览器直接显示） */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .section-head,
-    .video-group,
-    .people-index {
-      animation: reveal-up linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 28%;
-    }
-  }
-}
+/* 滚进视野时轻轻升起：由 site.js 的 IntersectionObserver 加 class 触发，动画结束就摘掉 class */
+.reveal-pending { opacity: 0; }
+.reveal-pending.is-revealed { animation: reveal-up 0.72s cubic-bezier(0.22, 0.8, 0.25, 1) both; }

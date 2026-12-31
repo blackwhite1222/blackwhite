@@ -2,12 +2,12 @@
 window.STAR_MEMORIES = {
   "sample": false,
   "page": {
-    "brandName": "黑白",
+    "brandName": "君が思うままに操ってよ",
     "brandMeta": "blackwhite",
-    "footerTitle": "世界只剩黑白",
+    "footerTitle": "仆は君が望むピエロだ|灰色の世界|Take me away.|The moment the two stars overlapped,I disappeared.|Flying through the night.|",
     "footerMetaLeft": "blackwhite",
     "footerMetaRight": "2026",
-    "bgmTracks": "audio/bgm/first-snow.mp3 | audio/bgm/night-lamp.mp3 | audio/bgm/rain.mp3"
+    "bgmTracks": "audio/Lily-Binary-Haze-Interactive、Mili.flac | audio/Awakening-Binary-Haze-Interactive、Mili.flac"
   },
   "preface": {
     "blocks": [
@@ -233,10 +233,23 @@ window.STAR_MEMORIES = {
             }
           ],
           "background": ""
+        },
+        {
+          "id": "n-mybpgfsi0mr",
+          "title": "星之绊，你的故事",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "assets/notes/img-mybpgodtaqf.webp",
+              "alt": "活动设计 2026-08-30 06-21-23.jpg"
+            }
+          ],
+          "background": ""
         }
       ],
       "order": [
-        "n:n-myasg7fuz23"
+        "n:n-myasg7fuz23",
+        "n:n-mybpgfsi0mr"
       ]
     },
     {
@@ -839,7 +852,7 @@ window.STAR_MEMORIES = {
       "note": "",
       "category": "YukaMaki日常系",
       "src": "assets/videos/02.mp4",
-      "cover": "assets/notes/img-myb9q8enbcs.webp",
+      "cover": "assets/notes/img-mybpfawx7cw.jpg",
       "link": ""
     },
     {
@@ -857,7 +870,7 @@ window.STAR_MEMORIES = {
       "note": "",
       "category": "绁星灯吧",
       "src": "assets/videos/video-mybezvyx.mp4",
-      "cover": "assets/notes/img-mybf2e4hpwr.webp",
+      "cover": "assets/notes/img-mybpevl21gn.jpg",
       "link": ""
     },
     {
