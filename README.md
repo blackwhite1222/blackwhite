@@ -162,6 +162,10 @@ window.STAR_MEMORIES = {
 - 字体上线前要子集化并打包 woff2（28MB 原文件太大），同时确认授权
 - 旧版（两栏占位空架子）备份在 `../_scratch/blackwhite-v3-index.html`、`../_scratch/blackwhite-v3-style.css`
 
-## 上线时还要做
-- 字体本机依赖 → 子集化 woff2
-- 整个文件夹（含 `audio/`、`favicon.svg`、导出后生成的 `assets/notes/`）是纯静态站，可直接开 GitHub Pages 或 Cloudflare Pages；上线前记得把导出的 zip 解压覆盖进来，没导出的图片只在本地浏览器草稿里
+## 上线（GitHub Pages）
+- 线上地址：https://blackwhite1222.github.io/blackwhite/ ；仓库：https://github.com/blackwhite1222/blackwhite
+- 发布更新：本地改完（`启动网站编辑.bat` 或导出覆盖）后双击 `发布网站.bat`；它会用 GitHub API 比较本地和 GitHub 上的文件，只传改动的，几秒到几分钟推上去，Pages 再过一两分钟自动更新。直连不通会自动找本机代理（`HTTPS_PROXY`、系统代理、常见本地端口 7890 等），不用手改脚本
+- `publish.mjs` 是 `发布网站.bat` 调的发布脚本；登录令牌保存在 `C:\Users\admin\.config\github_token.txt`，不进仓库
+- 字体：`assets/fonts/851-lakeus-night-writing.woff2`（约 2.7MB，GB2312 + 站内用字 + 常用符号），`style.css` 里的 `@font-face` 会自动加载；851 字体条款允许 Web 字体嵌入、改造和再分发（2026-12-31 核过 `https://pm85122.onamae.jp/851fontTerm.html`）
+- GitHub 的限制：单文件 ≤100MiB，整站建议 ≤1GB；推送超过 50MiB 的文件会有警告但能传
+- 访客正常打开看不到「编辑」按钮；就算手动加 `?edit=1`，改动也只存在他自己的浏览器里
