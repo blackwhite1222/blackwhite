@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" role="img" aria-label="示例图二：竖着的夜空和一颗星">
+  <rect width="900" height="1100" fill="#0a0d12"/>
+  <circle cx="450" cy="430" r="210" fill="none" stroke="#b9c4d3" stroke-width="1.2" opacity=".24"/>
+  <circle cx="450" cy="430" r="300" fill="none" stroke="#b9c4d3" stroke-width="1" opacity=".1"/>
+  <path d="M450 220 L472 408 L660 430 L472 452 L450 640 L428 452 L240 430 L428 408 Z" fill="none" stroke="#c8d2df" stroke-width="1.6" opacity=".72"/>
+  <g fill="#dbe3ee">
+    <circle cx="450" cy="430" r="6"/>
+    <circle cx="170" cy="250" r="2.4"/><circle cx="690" cy="180" r="1.8"/><circle cx="760" cy="520" r="2.2"/><circle cx="220" cy="760" r="1.8"/><circle cx="620" cy="800" r="2.6"/><circle cx="300" cy="150" r="1.5"/><circle cx="640" cy="640" r="1.4"/>
+  </g>
+  <g stroke="#b9c4d3" fill="none" opacity=".34">
+    <path d="M80 920 C260 850 420 960 620 890 S800 840 900 875" stroke-width="1.2"/>
+    <path d="M0 990 C220 930 460 1040 700 965 S850 925 900 940" stroke-width="1"/>
+  </g>
+</svg>

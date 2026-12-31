@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="示例图三：暗色的地平线和月轮">
+  <rect width="1200" height="675" fill="#0b0e14"/>
+  <circle cx="840" cy="285" r="118" fill="#0d1118" stroke="#b9c4d3" stroke-width="1.6" opacity=".75"/>
+  <circle cx="840" cy="285" r="170" fill="none" stroke="#b9c4d3" stroke-width="1" opacity=".16"/>
+  <g stroke="#b9c4d3" fill="none">
+    <path d="M0 505 C270 470 430 545 660 505 S1000 450 1200 490" stroke-width="1.1" opacity=".38"/>
+    <path d="M0 555 C300 520 500 590 760 550 S1040 510 1200 540" stroke-width="1" opacity=".22"/>
+    <path d="M0 610 C320 575 540 640 840 595 S1080 565 1200 590" stroke-width="1" opacity=".12"/>
+  </g>
+  <g fill="#dbe3ee">
+    <circle cx="190" cy="200" r="2"/><circle cx="380" cy="130" r="1.5"/><circle cx="590" cy="230" r="2.2"/><circle cx="1040" cy="170" r="1.8"/><circle cx="330" cy="340" r="1.4"/><circle cx="1070" cy="380" r="1.6"/>
+  </g>
+</svg>

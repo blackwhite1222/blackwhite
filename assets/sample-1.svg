@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="示例图一：夜空里的一条星轨">
+  <rect width="1200" height="675" fill="#0b0e14"/>
+  <g stroke="#b9c4d3" fill="none">
+    <path d="M0 520 C220 430 420 560 640 455 S980 360 1200 470" stroke-width="1.4" opacity=".55"/>
+    <path d="M0 575 C280 495 470 610 730 515 S1020 440 1200 520" stroke-width="1" opacity=".28"/>
+    <path d="M0 625 C300 560 520 660 820 580 S1050 515 1200 565" stroke-width="1" opacity=".16"/>
+  </g>
+  <g fill="#dbe3ee">
+    <circle cx="320" cy="490" r="3"/>
+    <circle cx="640" cy="455" r="5"/>
+    <circle cx="860" cy="428" r="2.6"/>
+    <circle cx="1010" cy="438" r="3.4"/>
+  </g>
+  <g fill="#b9c4d3" opacity=".55">
+    <circle cx="180" cy="180" r="2"/><circle cx="470" cy="120" r="1.5"/><circle cx="780" cy="210" r="2"/><circle cx="1020" cy="130" r="1.7"/><circle cx="920" cy="300" r="1.4"/><circle cx="250" cy="320" r="1.6"/><circle cx="570" cy="270" r="1.4"/><circle cx="1090" cy="360" r="1.8"/>
+  </g>
+  <circle cx="805" cy="210" r="88" fill="none" stroke="#b9c4d3" stroke-width="1" opacity=".2"/>
+  <circle cx="805" cy="210" r="150" fill="none" stroke="#b9c4d3" stroke-width="1" opacity=".12"/>
+</svg>

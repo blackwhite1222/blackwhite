@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>黑白 · 记忆星象馆</title>
+  <meta name="description" content="黑白的记忆星象馆——带我走，世界只剩黑白。">
+  <meta name="theme-color" content="#06070a">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#star-map">跳到诙暗的星</a>
+
+  <div class="backdrop" aria-hidden="true"></div>
+  <canvas class="atmosphere" id="atmosphere" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="#top" aria-label="黑白，回到顶部">
+        <span class="brand__star" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2.5c.9 5.1 3.9 8.1 9 9-5.1.9-8.1 3.9-9 9-.9-5.1-3.9-8.1-9-9 5.1-.9 8.1-3.9 9-9Z" fill="currentColor"/></svg>
+        </span>
+        <span class="brand__name" id="brand-name">黑白</span>
+      </a>
+      <div class="topbar__right">
+        <span class="topbar__meta" id="brand-meta">blackwhite</span>
+        <button class="edit-toggle" id="edit-toggle" type="button" aria-pressed="false" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5-4-4L4 16v4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m13.8 5.8 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span id="edit-toggle-label">编辑</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <p class="eyebrow">
+          <span class="eyebrow__dot" aria-hidden="true"></span>
+          <span>blackwhite</span>
+          <span class="eyebrow__sep" aria-hidden="true">/</span>
+          <span>personal site</span>
+        </p>
+
+        <h1 class="hero__title" id="hero-title"><span>记忆</span><span>星象馆</span></h1>
+
+        <p class="hero__sub">
+          带我走 <span class="hero__slash" aria-hidden="true">/</span> 世界只剩黑白
+        </p>
+      </div>
+    </section>
+
+    <section class="preface" id="preface" aria-labelledby="preface-title" hidden>
+      <div class="wrap">
+        <header class="preface__head">
+          <div class="preface__heading">
+            <span class="preface__mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2.5c.9 5.1 3.9 8.1 9 9-5.1.9-8.1 3.9-9 9-.9-5.1-3.9-8.1-9-9 5.1-.9 8.1-3.9 9-9Z" fill="currentColor"/></svg>
+            </span>
+            <h2 class="preface__title" id="preface-title">序</h2>
+            <span class="preface__en">preface</span>
+          </div>
+          <button class="preface__edit" id="preface-edit-btn" type="button" hidden>编辑序</button>
+        </header>
+        <div class="preface__flow" id="preface-flow"></div>
+        <div class="preface__blank" id="preface-blank" hidden>
+          <p class="preface__blank-text">序还没有落笔。</p>
+          <button class="preface__start" id="preface-start-btn" type="button">写下第一段</button>
+        </div>
+        <div class="preface__editor" id="preface-editor" hidden></div>
+      </div>
+    </section>
+
+    <section class="memories" id="star-map" aria-labelledby="section-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-head__title" id="section-title">诙暗的星</h2>
+          <div class="section-head__right">
+            <span class="section-head__en" id="section-meta">stars to keep</span>
+            <span class="sample-tag" id="sample-tag">示例</span>
+          </div>
+        </div>
+
+        <div class="people-bar">
+          <button class="index-toggle" id="index-toggle" type="button" aria-expanded="false" aria-controls="people-index" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span id="index-toggle-label">索引</span>
+            <span class="index-toggle__count" id="index-count"></span>
+            <svg class="index-toggle__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="people-bar__right">
+            <p class="people-bar__status" id="memory-status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="editor-bar glass" id="editor-bar" hidden>
+          <div class="editor-bar__text">
+            <span class="editor-bar__dot" aria-hidden="true"></span>
+            <span id="editor-status">编辑模式：改点东西，然后点「完成」。</span>
+          </div>
+          <div class="editor-bar__actions">
+            <button class="editor-btn" id="add-person-btn" type="button">＋ 添加人物</button>
+            <button class="editor-btn" id="page-copy-btn" type="button">顶栏与底栏</button>
+            <button class="editor-btn" id="phone-package-btn" type="button" title="把文字、图片和封面压成一个轻量 HTML 文件，发到手机直接打开（不含音频、视频，文件小很多）">一键打包（手机）</button>
+            <button class="editor-btn" id="phone-package-full-btn" type="button" title="把音频、视频也一起压进去；文件可能几百 MB，手机打开会比较吃力">完整打包（含音视频）</button>
+            <button class="editor-btn" id="export-btn" type="button" title="下载 memories.js 和新增图片、音频的压缩包，解压覆盖进网站文件夹">导出网站文件包</button>
+            <button class="editor-btn editor-btn--quiet" id="reset-btn" type="button">恢复文件内容</button>
+          </div>
+        </div>
+
+        <section class="page-copy-editor glass" id="page-copy-editor" hidden>
+          <div class="page-copy-editor__head">
+            <h3 class="page-copy-editor__title">顶栏与底栏</h3>
+            <button class="tiny-btn" id="page-copy-close" type="button">收起</button>
+          </div>
+          <div class="page-copy-editor__grid">
+            <label class="page-copy-field"><span>顶栏名字</span><input class="edit-field" id="page-brand-name" type="text" autocomplete="off"></label>
+            <label class="page-copy-field"><span>顶栏小字</span><input class="edit-field" id="page-brand-meta" type="text" autocomplete="off"></label>
+            <label class="page-copy-field"><span>底栏大字（多条用 | 隔开，会自动轮换）</span><input class="edit-field" id="page-footer-title" type="text" autocomplete="off"></label>
+            <label class="page-copy-field"><span>底栏小字左</span><input class="edit-field" id="page-footer-meta-left" type="text" autocomplete="off"></label>
+            <label class="page-copy-field"><span>底栏小字右</span><input class="edit-field" id="page-footer-meta-right" type="text" autocomplete="off"></label>
+            <label class="page-copy-field"><span>背景音乐（用 | 隔开，留空关闭）</span><input class="edit-field" id="page-bgm-tracks" type="text" autocomplete="off"></label>
+          </div>
+          <div class="bgm-editor">
+            <div class="bgm-editor__head">
+              <h4 class="bgm-editor__title">背景音乐列表</h4>
+              <button class="tiny-btn" id="bgm-upload-btn" type="button">＋ 上传音乐</button>
+              <input class="bgm-editor__input" id="bgm-upload-input" type="file" accept="audio/*,.mp3,.flac,.wav,.m4a,.ogg,.aac,.opus,.weba,.webm" multiple hidden>
+            </div>
+            <p class="bgm-editor__hint">选中的音频会存进 audio/，按下面列表顺序放；在手机轻量包里背景音乐不会带上。</p>
+            <div class="bgm-editor__list" id="bgm-track-list"></div>
+          </div>
+        </section>
+
+        <section class="people-index glass" id="people-index" aria-label="人物索引" hidden>
+          <div class="people-index__head">
+            <h3 class="people-index__title">人物索引</h3>
+            <span class="people-index__en">index</span>
+          </div>
+          <div class="people-index__grid" id="people-index-grid"></div>
+        </section>
+
+        <div class="workspace" id="workspace">
+          <div class="people-main">
+            <div class="people-list" id="people-list"></div>
+          </div>
+
+          <aside class="side-rail glass" id="side-rail" aria-labelledby="side-title">
+            <header class="side-head">
+              <h2 class="side-title" id="side-title">声隅</h2>
+              <span class="side-sub">songs to keep</span>
+            </header>
+            <div class="song-list" id="song-list"></div>
+            <button class="side-add" id="add-song-btn" type="button" hidden>＋ 放一首歌</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="video-section" id="video-section" aria-labelledby="video-title" hidden>
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-head__title" id="video-title">作品</h2>
+          <div class="section-head__right">
+            <span class="section-head__en">works</span>
+          </div>
+        </div>
+        <div class="video-list" id="video-list"></div>
+        <button class="side-add video-add" id="add-video-btn" type="button" hidden>＋ 放一个视频</button>
+      </div>
+    </section>
+  </main>
+
+  <aside class="note-popover" id="note-popover" role="dialog" aria-modal="false" aria-labelledby="note-title" hidden>
+    <div class="note-popover__surface">
+      <div class="note-popover__bg" id="note-bg" aria-hidden="true"></div>
+      <div class="note-popover__veil" aria-hidden="true"></div>
+      <div class="note-popover__frame">
+        <header class="note-popover__head">
+          <div class="note-popover__heading">
+            <span class="note-popover__eyebrow">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10.5-10.5-4-4L4 16v4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m13.8 5.8 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span>批注</span>
+            </span>
+            <div class="note-popover__titleline">
+              <h2 class="note-popover__title" id="note-title"></h2>
+              <span class="note-popover__tag" id="note-tag" hidden>示例</span>
+            </div>
+          </div>
+          <button class="note-popover__close" id="note-close" type="button" aria-label="关闭批注">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+        </header>
+        <div class="note-popover__body" id="note-body"></div>
+      </div>
+    </div>
+    <span class="note-popover__arrow" aria-hidden="true"></span>
+  </aside>
+
+  <div class="image-viewer" id="image-viewer" role="dialog" aria-modal="false" aria-label="查看大图" hidden>
+    <button class="image-viewer__close" id="image-viewer-close" type="button" aria-label="关闭大图">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <figure class="image-viewer__frame">
+      <img class="image-viewer__image" id="image-viewer-img" alt="">
+      <figcaption class="image-viewer__caption" id="image-viewer-caption" hidden></figcaption>
+    </figure>
+    <span class="image-viewer__arrow" aria-hidden="true"></span>
+  </div>
+
+  <div class="video-viewer" id="video-viewer" role="dialog" aria-modal="true" aria-label="播放视频" hidden>
+    <button class="video-viewer__close" id="video-viewer-close" type="button" aria-label="关闭视频">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <figure class="video-viewer__frame">
+      <video class="video-viewer__player" id="video-viewer-player" controls playsinline preload="metadata"></video>
+      <figcaption class="video-viewer__caption" id="video-viewer-caption" hidden></figcaption>
+    </figure>
+  </div>
+
+  <footer class="site-end" aria-label="页脚">
+    <div class="site-end__sky" aria-hidden="true">
+      <svg viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice" focusable="false">
+        <g fill="none" stroke="#b9c4d3">
+          <path d="M-60 320 C250 120 480 225 740 140 S1200 45 1500 190" stroke-width="1.1" opacity=".3"/>
+          <path d="M80 330 C360 200 610 255 860 190 S1230 115 1500 230" stroke-width="1" opacity=".17"/>
+          <path d="M-20 262 C280 200 520 270 780 215 S1160 160 1460 250" stroke-width="1" opacity=".1"/>
+          <ellipse cx="720" cy="390" rx="580" ry="235" opacity=".18"/>
+          <ellipse cx="720" cy="390" rx="400" ry="158" opacity=".11"/>
+        </g>
+        <g fill="#c8d2df">
+          <circle cx="190" cy="185" r="2"/><circle cx="380" cy="120" r="1.6"/><circle cx="520" cy="200" r="2.4"/><circle cx="740" cy="140" r="3.2"/><circle cx="930" cy="110" r="1.8"/><circle cx="1110" cy="96" r="2.2"/><circle cx="1260" cy="150" r="1.5"/><circle cx="300" cy="68" r="1.4"/><circle cx="1050" cy="180" r="1.4"/><circle cx="660" cy="58" r="1.4"/>
+        </g>
+        <circle cx="1110" cy="96" r="48" fill="none" stroke="#b9c4d3" stroke-width="1" opacity=".2"/>
+      </svg>
+    </div>
+    <div class="wrap site-end__inner">
+      <span class="site-end__star" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2.5c.9 5.1 3.9 8.1 9 9-5.1.9-8.1 3.9-9 9-.9-5.1-3.9-8.1-9-9 5.1-.9 8.1-3.9 9-9Z" fill="currentColor"/></svg>
+      </span>
+      <p class="site-end__title" id="footer-title">世界只剩黑白</p>
+      <p class="site-end__meta">
+        <span id="footer-meta-left">blackwhite</span>
+        <span class="site-end__dot" aria-hidden="true"></span>
+        <span id="footer-meta-right">2026</span>
+      </p>
+    </div>
+  </footer>
+
+  <div class="bgm-dock" id="bgm-dock" aria-label="背景音乐" hidden>
+    <button class="bgm-toggle" id="bgm-toggle" type="button" aria-pressed="false" aria-label="播放背景音乐" title="播放背景音乐">♪</button>
+    <input class="bgm-volume" id="bgm-volume" type="range" min="0" max="60" value="10" aria-label="背景音乐音量" title="背景音乐音量">
+  </div>
+  <audio id="bgm-audio" preload="none"></audio>
+  <script src="memories.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

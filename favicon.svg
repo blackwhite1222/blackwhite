@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="favicon-title favicon-desc">
+  <title id="favicon-title">黑白 · 记忆星象馆</title>
+  <desc id="favicon-desc">深色圆角底上，一枚左明右暗的手绘四角星被一条倾斜的星轨环绕，右上有一颗小星，左下有一点暖色星芒。</desc>
+  <rect width="64" height="64" rx="15" fill="#07090d"/>
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="none" stroke="#1c222c" stroke-width="1.2"/>
+  <g fill="none" stroke-linecap="round">
+    <ellipse cx="32" cy="33" rx="25" ry="11.4" transform="rotate(-24 32 33)" stroke="#5e6a7b" stroke-width="2" pathLength="100" stroke-dasharray="47 4 34 4 4 7"/>
+    <ellipse cx="32" cy="33" rx="25" ry="11.4" transform="rotate(-24 32 33)" stroke="#9ba6b6" stroke-width="1" opacity=".42" pathLength="100" stroke-dasharray="20 2 9 69"/>
+  </g>
+  <g transform="rotate(-7 32 31)">
+    <path d="M32 11.2C30.7 21.7 26.3 28.1 16.4 30.8C26.8 33.5 30.7 38.9 32 50.8Z" fill="#eceef1"/>
+    <path d="M32 11.2C33.4 22 37.6 27.6 47.8 30.5C38.2 32.8 33.4 38.1 32 50.8Z" fill="#0e141e" stroke="#b9c4d3" stroke-width="1.7" stroke-linejoin="round"/>
+  </g>
+  <path d="M48.2 11.6C48.6 14.5 49.9 15.7 52.3 16.2C49.9 16.8 48.6 18 48.2 20.9C47.8 18 46.5 16.8 44.1 16.2C46.5 15.7 47.8 14.5 48.2 11.6Z" fill="#c9d3e0"/>
+  <circle cx="16.3" cy="45.1" r="1.7" fill="#d8a578"/>
+  <circle cx="50.5" cy="45.8" r=".95" fill="#687585"/>
+  <circle cx="13.6" cy="21.5" r=".8" fill="#5c6878"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="示例背景：夜空、星轨与一轮细线星">
+  <rect width="1200" height="800" fill="#0b0e14"/>
+  <circle cx="930" cy="250" r="150" fill="#0d1118" stroke="#b9c4d3" stroke-width="1.4" opacity=".62"/>
+  <circle cx="930" cy="250" r="230" fill="none" stroke="#b9c4d3" stroke-width="1" opacity=".24"/>
+  <circle cx="930" cy="250" r="320" fill="none" stroke="#b9c4d3" stroke-width="1" opacity=".1"/>
+  <path d="M930 120 L947 233 L1060 250 L947 267 L930 380 L913 267 L800 250 L913 233 Z" fill="none" stroke="#c8d2df" stroke-width="1.5" opacity=".72"/>
+  <g fill="#dbe3ee">
+    <circle cx="930" cy="250" r="4"/>
+    <circle cx="150" cy="160" r="2.2"/><circle cx="320" cy="90" r="1.5"/><circle cx="520" cy="170" r="2.4"/><circle cx="690" cy="80" r="1.7"/><circle cx="760" cy="300" r="1.5"/><circle cx="1070" cy="120" r="1.8"/><circle cx="1120" cy="410" r="2"/><circle cx="420" cy="360" r="1.6"/><circle cx="230" cy="420" r="1.4"/>
+  </g>
+  <g fill="none" stroke="#b9c4d3">
+    <path d="M-40 610 C220 500 420 640 690 545 S1040 470 1260 560" stroke-width="1.4" opacity=".42"/>
+    <path d="M-20 680 C260 590 500 710 760 630 S1090 570 1250 650" stroke-width="1" opacity=".24"/>
+    <path d="M-20 750 C300 680 560 770 830 710 S1110 660 1240 720" stroke-width="1" opacity=".14"/>
+    <path d="M120 0 C260 180 380 260 560 320" stroke-width="1" opacity=".12"/>
+    <path d="M60 0 C200 200 340 300 540 370" stroke-width="1" opacity=".08"/>
+  </g>
+</svg>
