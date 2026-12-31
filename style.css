@@ -3371,3 +3371,100 @@ h1, h2, h3, p { margin: 0; }
   letter-spacing: 0.03em;
   padding: 2px 10px;
 }
+
+/* ---------- 作品轨道排版与动效打磨（2026-12-31 晚） ---------- */
+
+/* 横向轨道里的作品卡等高：带小字的卡片不再比同排更长 */
+.video-grid.video-grid--rail { align-items: stretch; }
+.video-grid.video-grid--rail > .video-item { align-self: stretch; }
+.video-item__title,
+.video-item__note { overflow-wrap: anywhere; }
+
+/* 横向轨道滚到头 / 尾时柔和渐隐，提示还有内容 */
+.video-grid.video-grid--rail.is-fade-right {
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 46px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 46px), transparent 100%);
+}
+.video-grid.video-grid--rail.is-fade-left:not(.is-fade-right) {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 42px, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 42px, #000 100%);
+}
+.video-grid.video-grid--rail.is-fade-left.is-fade-right {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 42px, #000 calc(100% - 46px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 42px, #000 calc(100% - 46px), transparent 100%);
+}
+
+@keyframes fade-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes viewer-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes viewer-pop {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.9; transform: scale(1) rotate(0deg); }
+  50% { opacity: 0.55; transform: scale(0.92) rotate(10deg); }
+}
+@keyframes dot-breathe {
+  0%, 100% { opacity: 1; box-shadow: 0 0 10px rgba(185, 196, 211, 0.45); }
+  50% { opacity: 0.55; box-shadow: 0 0 16px rgba(185, 196, 211, 0.75); }
+}
+@keyframes play-ring {
+  0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.22); }
+  70%, 100% { box-shadow: 0 0 0 14px rgba(255, 255, 255, 0); }
+}
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.eyebrow__dot { animation: dot-breathe 3.6s ease-in-out infinite; }
+.brand__star svg,
+.site-end__star svg { animation: star-twinkle 5.2s ease-in-out infinite; }
+
+.video-item {
+  transition: transform 0.28s ease, border-color 0.28s ease, background-color 0.28s ease, box-shadow 0.28s ease;
+}
+.video-item__cover { transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.video-play { animation: play-ring 2.8s ease-out infinite; }
+@media (hover: hover) {
+  .video-item:hover {
+    transform: translateY(-3px);
+    border-color: rgba(185, 196, 211, 0.2);
+    background-color: rgba(15, 17, 22, 0.5);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32);
+  }
+  .video-item:hover .video-item__cover { transform: scale(1.045); }
+  .video-item:hover .video-play { background: rgba(8, 10, 14, 0.8); border-color: rgba(255, 255, 255, 0.6); }
+}
+
+.person-card {
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+@media (hover: hover) {
+  .person-card:hover {
+    border-color: rgba(185, 196, 211, 0.16);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+  }
+}
+
+.video-group .video-grid:not([hidden]) { animation: fade-rise 0.32s ease both; }
+.video-viewer:not([hidden]) { animation: viewer-in 0.22s ease both; }
+.video-viewer:not([hidden]) .video-viewer__frame { animation: viewer-pop 0.26s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.image-viewer:not([hidden]) { animation: viewer-in 0.2s ease both; }
+.image-viewer:not([hidden]) .image-viewer__frame { animation: viewer-pop 0.24s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+/* 滚进视野时轻轻升起（不支持的浏览器直接显示） */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section-head,
+    .video-group,
+    .people-index {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
+  }
+}

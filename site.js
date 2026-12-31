@@ -3100,6 +3100,21 @@
     return card;
   }
 
+  function updateRailFade(grid) {
+    if (!grid || !grid.classList.contains("video-grid--rail")) return;
+    const max = grid.scrollWidth - grid.clientWidth;
+    grid.classList.toggle("is-fade-left", grid.scrollLeft > 4);
+    grid.classList.toggle("is-fade-right", max - grid.scrollLeft > 4);
+  }
+
+  if (typeof window !== "undefined" && !window.__railFadeResize) {
+    window.__railFadeResize = true;
+    window.addEventListener("resize", () => {
+      if (!videosEl) return;
+      videosEl.querySelectorAll(".video-grid--rail").forEach(updateRailFade);
+    }, { passive: true });
+  }
+
   function renderVideos() {
     if (!videoSection || !videosEl) return;
     videosEl.textContent = "";
@@ -3145,12 +3160,17 @@
         block.classList.toggle("is-collapsed", isCollapsed);
         toggle.textContent = isCollapsed ? "展开" : "收起";
         toggle.setAttribute("aria-expanded", isCollapsed ? "false" : "true");
+        requestAnimationFrame(() => updateRailFade(grid));
       });
       head.appendChild(toggle);
       block.appendChild(head);
       group.items.forEach((node) => grid.appendChild(node));
+      if (grid.classList.contains("video-grid--rail")) {
+        grid.addEventListener("scroll", () => updateRailFade(grid), { passive: true });
+      }
       block.appendChild(grid);
       videosEl.appendChild(block);
+      requestAnimationFrame(() => updateRailFade(grid));
     });
     const hasVisible = editing || groups.some((group) => group.items.length > 0);
     videoSection.hidden = !hasVisible;
