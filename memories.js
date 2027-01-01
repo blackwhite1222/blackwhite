@@ -1,4 +1,4 @@
-// 记忆星象馆 · 内容文件（由页面里的本地保存直接写入）
+// 记忆失星馆 · 内容文件（由页面里的本地保存直接写入）
 window.STAR_MEMORIES = {
   "sample": false,
   "page": {
@@ -27,7 +27,9 @@ window.STAR_MEMORIES = {
       "id": "sample-a",
       "name": "一般通过DB",
       "note": "",
-      "tags": [],
+      "tags": [
+        "未完成"
+      ],
       "entries": [],
       "notes": [
         {
@@ -113,8 +115,10 @@ window.STAR_MEMORIES = {
     {
       "id": "sample-b",
       "name": "稻",
-      "note": "",
-      "tags": [],
+      "note": "你是吾辈最恨的人，吾辈会恨你到世界尽头",
+      "tags": [
+        "未完成"
+      ],
       "entries": [
         {
           "id": "e-myc1zjggc9n",
@@ -174,7 +178,9 @@ window.STAR_MEMORIES = {
       "id": "sample-c",
       "name": "karma",
       "note": "",
-      "tags": [],
+      "tags": [
+        "未完成"
+      ],
       "entries": [],
       "notes": [
         {
@@ -247,7 +253,9 @@ window.STAR_MEMORIES = {
       "id": "p-my90rdd7l28",
       "name": "清风空末云",
       "note": "",
-      "tags": [],
+      "tags": [
+        "未完成"
+      ],
       "entries": [],
       "notes": [],
       "order": []
@@ -257,15 +265,68 @@ window.STAR_MEMORIES = {
       "name": "绿意火花小店长",
       "note": "",
       "tags": [],
-      "entries": [],
+      "entries": [
+        {
+          "id": "e-mydfnuamj68",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "你对吾辈很好，至少吾辈这么认为。\n吾辈眼里的你永远是远的，无法接近的。吾辈的感觉告诉吾辈，你和末云一样，和大多数人一样，吾辈与你们是两类人，你们不可能理解吾辈。\n你愿意在吾辈难受时安慰吾辈，吾辈很感谢。你愿意在没有别人时来找吾辈，吾辈很感谢。吾辈曾喜欢在睡前听ASMR，而你会说，“只要黑白愿意看，我就继续搬运”这样的话。啊...吾辈记得有这样的记忆，可是是这么说的吗，为什么全部都好假"
+            },
+            {
+              "type": "image",
+              "src": "assets/notes/img-mydfzqi8ili.webp",
+              "alt": "925C82360D472A13FE80E675A1FA9259"
+            },
+            {
+              "type": "text",
+              "text": "正因为如此，吾辈会在无法解决db的要求时找你。正因为如此，吾辈看到db发来的，你将事实告知DB的聊天记录，吾辈才会无法理解......这也是对吾辈的关心吗？那时db让吾辈看心理医生，而吾辈不肯。吾辈无法拒绝db的要求，结果找了你，想着“向你说些什么，就当是找过了吧”。或许吾辈这样，不负责任地麻烦你，是做了坏事呢。你安慰吾辈，说愿意倾听，那有多少，是出于面子的回答呢。吾辈特别说了，绝对不要告诉db，你答应了，而吾辈信任你......接着吾辈说起那些无法描述不可名状的感受，吾辈试着让难受具体，在同时，吾辈收到db的消息——吾辈感觉吾辈的信任被随意践踏了。"
+            }
+          ]
+        },
+        {
+          "id": "e-mydgh3ut6ev",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "吾辈总是知道的，你对吾辈的关心是出于对一个痛苦的人可有可无的同情，就像大多数人。你说过吧，不要在情感里陷太深，是这么说的？你愿意将吾辈视作朋友，已是莫大的仁慈。吾辈不该有什么理由责怪你的，吾辈不该有什么理由责怪你的。\n可是，被背叛的感觉却深深烙印在吾辈心里，无论如何吾辈都不能忘却。无论怎么想起你，吾辈都只剩信任的破碎感。这份感受太强烈，好像吾辈心上的一道口子。其实对你来说，这是再小不过的一件事吧，你没有义务参和和吾辈相关的事。"
+            },
+            {
+              "type": "text",
+              "text": "你因为君达萌的事来找吾辈，吾辈很意外，好像吾辈一直被注视着。可那终究是吾辈的自欺欺人，或者说，被注视了，然后呢？看见一个小丑自怨自艾，想必是很难憋住笑的吧？啊...如果真的被笑了，那反而，是好事吧......你来找吾辈问君达萌的事了，你只是来问吾辈君达萌的事。你说了他多么恶劣，你希望吾辈拉黑他。你问吾辈有无和他的聊天记录，想保留证据。吾辈发给你了，然后，你便没与吾辈说过话了。\n吾辈不是主动的人，所以，这不是嗔怪你的理由。可吾辈控制不住想，吾辈是不是被利用了。之后吾辈直播的时期，你有没有来过，吾辈不知道，吾辈想不起来"
+            }
+          ]
+        },
+        {
+          "id": "e-mydgux21p5u",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "吾辈以前的鼠标很不好用，你很主动地向吾辈寄送了旧的鼠标，吾辈很感谢。后来家里对吾辈态度变好时，问吾辈再换一个鼠标，吾辈拒绝了。\n吾辈拒绝了，为什么呢......\n到现在为止，吾辈用的都还是你那时送给吾辈的鼠标。你帮了吾辈，吾辈却无以为报，只有那唯一的被背叛感留在心间。\n让吾辈当作吾辈被利用了吧。就像你使用吾辈一样，也让吾辈继续使用你吧。"
+            },
+            {
+              "type": "image",
+              "src": "assets/notes/img-mydh7s2p5h4.webp",
+              "alt": "82BDBEBA7A1B05BC64EF5BCD506326AE",
+              "large": true
+            }
+          ]
+        }
+      ],
       "notes": [],
-      "order": []
+      "order": [
+        "e:e-mydfnuamj68",
+        "e:e-mydgh3ut6ev",
+        "e:e-mydgux21p5u"
+      ]
     },
     {
       "id": "p-my90sq3vyet",
       "name": "诺艾尔",
       "note": "",
-      "tags": [],
+      "tags": [
+        "未完成"
+      ],
       "entries": [],
       "notes": [],
       "order": []
@@ -274,7 +335,9 @@ window.STAR_MEMORIES = {
       "id": "p-my90vopxq5a",
       "name": "ユウズー",
       "note": "",
-      "tags": [],
+      "tags": [
+        "未完成"
+      ],
       "entries": [],
       "notes": [],
       "order": []
@@ -283,7 +346,9 @@ window.STAR_MEMORIES = {
       "id": "p-my90yea3mst",
       "name": "到了哇肯德基",
       "note": "",
-      "tags": [],
+      "tags": [
+        "未完成"
+      ],
       "entries": [],
       "notes": [],
       "order": []
@@ -292,7 +357,9 @@ window.STAR_MEMORIES = {
       "id": "p-my90zyj7s10",
       "name": "N",
       "note": "",
-      "tags": [],
+      "tags": [
+        "未完成"
+      ],
       "entries": [],
       "notes": [],
       "order": []
@@ -301,7 +368,9 @@ window.STAR_MEMORIES = {
       "id": "p-my910ss7u80",
       "name": "潜水空气",
       "note": "",
-      "tags": [],
+      "tags": [
+        "未完成"
+      ],
       "entries": [],
       "notes": [
         {
@@ -340,7 +409,9 @@ window.STAR_MEMORIES = {
       "id": "p-my911i4l8es",
       "name": "六花",
       "note": "",
-      "tags": [],
+      "tags": [
+        "未完成"
+      ],
       "entries": [],
       "notes": [],
       "order": []
@@ -349,7 +420,9 @@ window.STAR_MEMORIES = {
       "id": "p-my914dnafnu",
       "name": "葱花拌萝卜",
       "note": "",
-      "tags": [],
+      "tags": [
+        "未完成"
+      ],
       "entries": [],
       "notes": [
         {
@@ -483,7 +556,9 @@ window.STAR_MEMORIES = {
       "id": "p-my9158lra4l",
       "name": "浅葱",
       "note": "",
-      "tags": [],
+      "tags": [
+        "未完成"
+      ],
       "entries": [],
       "notes": [
         {
@@ -508,7 +583,9 @@ window.STAR_MEMORIES = {
       "id": "p-my91as3g49a",
       "name": "氧气",
       "note": "",
-      "tags": [],
+      "tags": [
+        "未完成"
+      ],
       "entries": [],
       "notes": [],
       "order": []
@@ -517,7 +594,9 @@ window.STAR_MEMORIES = {
       "id": "p-my91gpy6ugi",
       "name": "幅睦音",
       "note": "",
-      "tags": [],
+      "tags": [
+        "未完成"
+      ],
       "entries": [],
       "notes": [],
       "order": []
@@ -526,7 +605,9 @@ window.STAR_MEMORIES = {
       "id": "p-my91gvtdo3n",
       "name": "萌萌",
       "note": "",
-      "tags": [],
+      "tags": [
+        "未完成"
+      ],
       "entries": [],
       "notes": [
         {
@@ -551,7 +632,9 @@ window.STAR_MEMORIES = {
       "id": "p-my91jak7jcr",
       "name": "削苹果前进",
       "note": "",
-      "tags": [],
+      "tags": [
+        "未完成"
+      ],
       "entries": [],
       "notes": [
         {
@@ -635,7 +718,9 @@ window.STAR_MEMORIES = {
       "id": "p-my91ky9gnwm",
       "name": "竹夹桃QAQ",
       "note": "",
-      "tags": [],
+      "tags": [
+        "未完成"
+      ],
       "entries": [],
       "notes": [
         {
@@ -660,7 +745,9 @@ window.STAR_MEMORIES = {
       "id": "p-my920ayaz8n",
       "name": "术力口普通民众",
       "note": "",
-      "tags": [],
+      "tags": [
+        "未完成"
+      ],
       "entries": [],
       "notes": [],
       "order": []
@@ -848,7 +935,9 @@ window.STAR_MEMORIES = {
       "id": "p-my929z0izme",
       "name": "斩立决",
       "note": "",
-      "tags": [],
+      "tags": [
+        "未完成"
+      ],
       "entries": [],
       "notes": [],
       "order": []
@@ -857,7 +946,9 @@ window.STAR_MEMORIES = {
       "id": "p-mybevo2yl90",
       "name": "swku",
       "note": "",
-      "tags": [],
+      "tags": [
+        "未完成"
+      ],
       "entries": [],
       "notes": [],
       "order": []
@@ -866,7 +957,9 @@ window.STAR_MEMORIES = {
       "id": "p-my92b2ls9oz",
       "name": "林狗",
       "note": "",
-      "tags": [],
+      "tags": [
+        "未完成"
+      ],
       "entries": [],
       "notes": [
         {
@@ -891,7 +984,9 @@ window.STAR_MEMORIES = {
       "id": "p-my92bj1n6nj",
       "name": "戴焜",
       "note": "",
-      "tags": [],
+      "tags": [
+        "未完成"
+      ],
       "entries": [],
       "notes": [],
       "order": []
@@ -900,7 +995,9 @@ window.STAR_MEMORIES = {
       "id": "p-my92h2xulsn",
       "name": "VictorLetov",
       "note": "",
-      "tags": [],
+      "tags": [
+        "未完成"
+      ],
       "entries": [],
       "notes": [],
       "order": []
@@ -909,7 +1006,9 @@ window.STAR_MEMORIES = {
       "id": "p-my92msn6mwa",
       "name": "KKBBY",
       "note": "",
-      "tags": [],
+      "tags": [
+        "未完成"
+      ],
       "entries": [],
       "notes": [],
       "order": []
@@ -980,7 +1079,9 @@ window.STAR_MEMORIES = {
       "id": "p-myc0uhubt9p",
       "name": "王玉火羽白",
       "note": "",
-      "tags": [],
+      "tags": [
+        "未完成"
+      ],
       "entries": [],
       "notes": [],
       "order": []
@@ -989,7 +1090,9 @@ window.STAR_MEMORIES = {
       "id": "p-myc2e4o2ybo",
       "name": "白川夜子",
       "note": "",
-      "tags": [],
+      "tags": [
+        "未完成"
+      ],
       "entries": [],
       "notes": [],
       "order": []
@@ -998,14 +1101,16 @@ window.STAR_MEMORIES = {
       "id": "p-myc477st9cp",
       "name": "吐司",
       "note": "",
-      "tags": [],
+      "tags": [
+        "未完成"
+      ],
       "entries": [],
       "notes": [],
       "order": []
     },
     {
       "id": "p-myc47s5t3w8",
-      "name": "无名",
+      "name": "自恋的人",
       "note": "",
       "tags": [],
       "entries": [],
@@ -1026,6 +1131,39 @@ window.STAR_MEMORIES = {
       "order": [
         "n:n-myc6187dc7f"
       ]
+    },
+    {
+      "id": "p-mydeztx5450",
+      "name": "狼缘",
+      "note": "",
+      "tags": [
+        "未完成"
+      ],
+      "entries": [],
+      "notes": [],
+      "order": []
+    },
+    {
+      "id": "p-mydf5i3z3e3",
+      "name": "hitomi",
+      "note": "",
+      "tags": [
+        "未完成"
+      ],
+      "entries": [],
+      "notes": [],
+      "order": []
+    },
+    {
+      "id": "p-mydfix1sy12",
+      "name": "xd",
+      "note": "",
+      "tags": [
+        "未完成"
+      ],
+      "entries": [],
+      "notes": [],
+      "order": []
     }
   ],
   "songs": [
