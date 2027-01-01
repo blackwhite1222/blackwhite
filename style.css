@@ -1148,6 +1148,77 @@ h1, h2, h3, p { margin: 0; }
   margin-bottom: 16px;
 }
 
+/* 卡片序号：按 person.order 标；关掉「显示序号」的卡片不标号，也不占号 */
+.memory__ordinal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: 24px;
+  height: 17px;
+  padding: 0 6px;
+  border: 1px solid rgba(185, 196, 211, 0.2);
+  border-radius: 999px;
+  background: rgba(9, 11, 15, 0.34);
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  user-select: none;
+}
+
+.memory__body > .memory__ordinal {
+  align-self: flex-end;
+}
+
+/* 本地可编辑时卡片右上角有拖动柄，序号给它让位 */
+.panel-item.has-item-drag .memory__body > .memory__ordinal {
+  margin-right: 22px;
+}
+
+.panel-item.has-item-drag .memory--has-image .memory__flow > .memory__ordinal {
+  margin-right: 24px;
+}
+
+.memory--has-image .memory__flow > .memory__ordinal {
+  display: flex;
+  width: fit-content;
+  margin: 0 0 10px auto;
+}
+
+.note-pin > .memory__ordinal {
+  margin-left: 1px;
+  min-width: 22px;
+  height: 16px;
+  padding: 0 5px;
+  border-color: rgba(185, 196, 211, 0.18);
+  background: rgba(185, 196, 211, 0.06);
+  font-size: 8.5px;
+}
+
+.memory--edit .memory__edit-body > .memory__ordinal {
+  align-self: flex-end;
+}
+
+.memory__edit-opts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.note-edit__tools > .memory__ordinal {
+  align-self: center;
+}
+
+.note-edit__count {
+  align-self: center;
+  white-space: nowrap;
+}
+
 .memory {
   min-width: 0;
   overflow: hidden;

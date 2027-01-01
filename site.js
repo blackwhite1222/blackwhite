@@ -693,6 +693,66 @@
     imageViewer.style.setProperty("--image-arrow-x", Math.round(arrowX) + "px");
   }
 
+  function ordinalText(n) {
+    return n < 10 ? "0" + n : String(n);
+  }
+
+  function makeOrdinalBadge(n) {
+    const badge = make("span", "memory__ordinal", ordinalText(n));
+    badge.setAttribute("aria-hidden", "true");
+    return badge;
+  }
+
+  // 序号按 person.order 标；uncounted 的卡片不标号，也不占号。
+  function addDisplayOrdinal(node, n) {
+    if (!node) return;
+    const badge = makeOrdinalBadge(n);
+    if (node.classList.contains("note-pin")) {
+      node.appendChild(badge);
+    } else if (node.classList.contains("memory--has-image")) {
+      const flow = node.querySelector(".memory__flow");
+      if (flow) flow.insertBefore(badge, flow.firstChild);
+      else node.insertBefore(badge, node.firstChild);
+    } else {
+      const body = node.querySelector(".memory__body");
+      if (body) body.insertBefore(badge, body.firstChild);
+      else node.insertBefore(badge, node.firstChild);
+    }
+  }
+
+  function addEditOrdinal(node, n) {
+    const badge = makeOrdinalBadge(n);
+    const body = node.querySelector(".memory__edit-body");
+    if (body) {
+      body.insertBefore(badge, body.firstChild);
+      return;
+    }
+    const tools = node.querySelector(".note-edit__tools");
+    if (tools) {
+      tools.insertBefore(badge, tools.firstChild);
+      return;
+    }
+    node.insertBefore(badge, node.firstChild);
+  }
+
+  function applyEditOrdinals(panel, person) {
+    const cardByToken = new Map();
+    panel.querySelectorAll(".memory--edit, .note-edit").forEach((node) => {
+      if (node.dataset.entry) cardByToken.set("e:" + node.dataset.entry, node);
+      else if (node.dataset.note) cardByToken.set("n:" + node.dataset.note, node);
+    });
+    const hidden = new Set();
+    (person.entries || []).forEach((entry) => { if (entry.uncounted === true) hidden.add("e:" + entry.id); });
+    (person.notes || []).forEach((note) => { if (note.uncounted === true) hidden.add("n:" + note.id); });
+    let ordinal = 0;
+    (Array.isArray(person.order) ? person.order : []).forEach((token) => {
+      const node = cardByToken.get(token);
+      if (!node || hidden.has(token)) return;
+      ordinal += 1;
+      addEditOrdinal(node, ordinal);
+    });
+  }
+
   function renderEntry(entry, personName) {
     const blocks = (Array.isArray(entry.blocks) ? entry.blocks : []).filter((block) =>
       block && ((block.type === "image" || block.type === "video") ? Boolean(block.src) : Boolean(block.text && String(block.text).trim()))
@@ -1139,7 +1199,10 @@
     if (item.kind === "note") wrap.classList.add("panel-item--note");
     wrap.appendChild(item.node);
     attachItemDrop(wrap, person.id, item.kind, item.id);
-    if (canEdit) wrap.appendChild(makeItemDragHandle(person, item.kind, item.id, item.label));
+    if (canEdit) {
+      wrap.appendChild(makeItemDragHandle(person, item.kind, item.id, item.label));
+      wrap.classList.add("has-item-drag");
+    }
     return wrap;
   }
 
@@ -1259,12 +1322,18 @@
         if (!entry) return;
         const node = renderEntry(entry, displayName(person));
         if (!node) return;
-        items.push({ kind: "entry", id: entry.id, node, wide: Boolean(entry.wide), label: entry.title || "一段记忆" });
+        items.push({ kind: "entry", id: entry.id, node, wide: Boolean(entry.wide), label: entry.title || "一段记忆", uncounted: entry.uncounted === true });
       } else if (token.slice(0, 2) === "n:") {
         const note = notesById.get(token.slice(2));
         if (!note) return;
-        items.push({ kind: "note", id: note.id, node: makeNotePin(person, note), wide: false, label: "批注：" + noteTitleText(note) });
+        items.push({ kind: "note", id: note.id, node: makeNotePin(person, note), wide: false, label: "批注：" + noteTitleText(note), uncounted: note.uncounted === true });
       }
+    });
+    let ordinal = 0;
+    items.forEach((item) => {
+      if (item.uncounted) return;
+      ordinal += 1;
+      addDisplayOrdinal(item.node, ordinal);
     });
     const hasContent = items.length > 0;
     const isOpen = hasContent && expandedPeople.has(person.id);
@@ -1909,6 +1978,7 @@
     body.appendChild(blocksWrap);
 
     const foot = make("div", "memory__edit-foot");
+    const opts = make("div", "memory__edit-opts");
     const wideLabel = make("label", "edit-check");
     const check = document.createElement("input");
     check.type = "checkbox";
@@ -1921,7 +1991,24 @@
     });
     wideLabel.appendChild(check);
     wideLabel.appendChild(document.createTextNode("占整行"));
-    foot.appendChild(wideLabel);
+    opts.appendChild(wideLabel);
+
+    const ordinalLabel = make("label", "edit-check");
+    const ordinalCheck = document.createElement("input");
+    ordinalCheck.type = "checkbox";
+    ordinalCheck.checked = entry.uncounted !== true;
+    ordinalCheck.title = "关掉后这张卡片不标序号，也不占序号";
+    ordinalCheck.addEventListener("change", () => {
+      if (ordinalCheck.checked) delete entry.uncounted;
+      else entry.uncounted = true;
+      markDirty();
+      renderAll();
+    });
+    ordinalLabel.title = ordinalCheck.title;
+    ordinalLabel.appendChild(ordinalCheck);
+    ordinalLabel.appendChild(document.createTextNode("显示序号"));
+    opts.appendChild(ordinalLabel);
+    foot.appendChild(opts);
 
     const tools = make("div", "memory__edit-tools");
     const orderPos = ensureOrder(person).indexOf(entryToken(entry.id));
@@ -2083,6 +2170,7 @@
     addWrap.appendChild(addEntry);
     panel.appendChild(addWrap);
     panel.appendChild(renderPersonNotesEditor(person));
+    applyEditOrdinals(panel, person);
     card.appendChild(panel);
     return card;
   }
@@ -3595,6 +3683,21 @@
     card.appendChild(fields);
 
     const tools = make("div", "note-edit__tools");
+    const countLabel = make("label", "edit-check note-edit__count");
+    const countCheck = document.createElement("input");
+    countCheck.type = "checkbox";
+    countCheck.checked = note.uncounted !== true;
+    countCheck.title = "关掉后这条批注不标序号，也不占序号";
+    countCheck.addEventListener("change", () => {
+      if (countCheck.checked) delete note.uncounted;
+      else note.uncounted = true;
+      markDirty();
+      renderAll();
+    });
+    countLabel.title = countCheck.title;
+    countLabel.appendChild(countCheck);
+    countLabel.appendChild(document.createTextNode("显示序号"));
+    tools.appendChild(countLabel);
     const previewBtn = make("button", "tiny-btn tiny-btn--preview note-preview-btn", "预览");
     previewBtn.type = "button";
     previewBtn.dataset.person = person.id;
