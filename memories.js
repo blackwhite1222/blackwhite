@@ -71,7 +71,7 @@ window.STAR_MEMORIES = {
               "large": true
             }
           ],
-          "background": ""
+          "background": "assets/notes/img-myc8m7du4ee.webp"
         },
         {
           "id": "n-mybfxqgovma",
