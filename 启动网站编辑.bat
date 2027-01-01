@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-title 记忆星象馆 · 本地保存（关掉这个窗口就停止保存）
+title 记忆失星馆 · 本地保存（关掉这个窗口就停止保存）
 cd /d "%~dp0"
 if exist "C:\Program Files\nodejs\node.exe" (
   "C:\Program Files\nodejs\node.exe" local-save.mjs

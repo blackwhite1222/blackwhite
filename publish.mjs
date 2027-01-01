@@ -1,4 +1,4 @@
-// 记忆星象馆 · 发布上线（用 GitHub API 把本地改动推到 main）
+// 记忆失星馆 · 发布上线（用 GitHub API 把本地改动推到 main）
 // 双击 发布网站.bat 运行；不需要装 git。
 import fs from 'node:fs';
 import path from 'node:path';

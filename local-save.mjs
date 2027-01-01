@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 记忆星象馆 · 本地保存服务
+// 记忆失星馆 · 本地保存服务
 // 在黑色窗口里运行；浏览器页面（file:// 打开的那个）通过 ?localSave=端口 连上来后，
 // 每次编辑会把 memories.js 和新增的图片/音频直接写回 blackwhite 文件夹。
 import http from 'node:http';
@@ -115,7 +115,7 @@ async function handler(req, res) {
       const raw = await readBody(req, MAX_STATE);
       const data = JSON.parse(raw.toString('utf8'));
       if (!data || typeof data !== 'object' || !Array.isArray(data.people)) throw new Error('state must contain people');
-      const content = '// 记忆星象馆 · 内容文件（由页面里的本地保存直接写入）\nwindow.STAR_MEMORIES = ' + JSON.stringify(data, null, 2) + ';\n';
+      const content = '// 记忆失星馆 · 内容文件（由页面里的本地保存直接写入）\nwindow.STAR_MEMORIES = ' + JSON.stringify(data, null, 2) + ';\n';
       const file = path.join(ROOT, 'memories.js');
       if (fs.existsSync(file)) fs.copyFileSync(file, file + '.bak-local');
       const tmp = file + '.tmp-' + process.pid + '-' + Date.now();
@@ -250,7 +250,7 @@ for (let p = BASE_PORT; p < BASE_PORT + 20; p += 1) {
 }
 if (!server) { console.error('本地保存端口 ' + BASE_PORT + '-' + (BASE_PORT + 19) + ' 都被占用了'); process.exit(1); }
 const url = pathToFileURL(path.join(ROOT, 'index.html')).href + '?localSave=' + port;
-console.log('记忆星象馆 · 本地保存已启动');
+console.log('记忆失星馆 · 本地保存已启动');
 console.log('  保存位置：' + ROOT);
 console.log('  服务地址：http://' + HOST + ':' + port);
 console.log('  这个窗口别关；页面里点「编辑」，改完会自动写进 memories.js、assets/notes/、audio/。');

@@ -1005,7 +1005,7 @@ window.STAR_MEMORIES = {
     },
     {
       "id": "p-myc47s5t3w8",
-      "name": "学校后辈",
+      "name": "无名",
       "note": "",
       "tags": [],
       "entries": [],

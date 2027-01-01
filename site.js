@@ -4697,8 +4697,8 @@
         : "正在把文字、图片和封面打包成一个轻量手机文件…");
       const result = await buildPhoneHtml(mode);
       const blob = new Blob([result.html], { type: "text/html;charset=utf-8" });
-      downloadBlob(blob, mode === "full" ? "记忆星象馆-手机-完整.html" : "记忆星象馆-手机.html");
-      setEditorStatus((mode === "full" ? "已打包完整手机版：记忆星象馆-手机-完整.html（" : "已打包轻量手机版：记忆星象馆-手机.html（") + formatBytes(result.bytes) + "）" + (mode === "full" ? " · 含音视频，手机打开会比较吃力" : " · 不含音频和视频，发到手机用浏览器打开就行"));
+      downloadBlob(blob, mode === "full" ? "记忆失星馆-手机-完整.html" : "记忆失星馆-手机.html");
+      setEditorStatus((mode === "full" ? "已打包完整手机版：记忆失星馆-手机-完整.html（" : "已打包轻量手机版：记忆失星馆-手机.html（") + formatBytes(result.bytes) + "）" + (mode === "full" ? " · 含音视频，手机打开会比较吃力" : " · 不含音频和视频，发到手机用浏览器打开就行"));
     } catch (error) {
       setEditorStatus("打包失败：" + (error && error.message ? error.message : "再试一次"), true);
     } finally {
@@ -4721,7 +4721,7 @@
       const migrated = await migrateEmbeddedImages();
       if (migrated.migrated > 0) saveState();
       const data = normalizeData({ sample: state.sample, page: state.page, preface: state.preface, people: state.people, songs: state.songs, videos: state.videos });
-      const content = "// 记忆星象馆 · 内容文件（由页面里的编辑模式导出）\nwindow.STAR_MEMORIES = " +
+      const content = "// 记忆失星馆 · 内容文件（由页面里的编辑模式导出）\nwindow.STAR_MEMORIES = " +
         JSON.stringify(data, null, 2) + ";\n";
       const files = [{ name: "memories.js", data: new TextEncoder().encode(content) }];
       const used = collectAssetPaths();
