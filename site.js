@@ -1123,7 +1123,6 @@
     svg.appendChild(path2);
     icon.appendChild(svg);
     head.appendChild(icon);
-    head.appendChild(make("span", "note-pin__label", "批注"));
     if (note.sample) head.appendChild(make("span", "note-pin__sample", "示例"));
     pin.appendChild(head);
     pin.appendChild(make("span", "note-pin__title", title || "无标题"));
@@ -4278,22 +4277,51 @@
             const srcW = img.naturalWidth || img.width;
             const srcH = img.naturalHeight || img.height;
             if (!srcW || !srcH) throw new Error("empty image");
-            const scale = Math.min(1, MAX_IMAGE_EDGE / Math.max(srcW, srcH));
-            const w = Math.max(1, Math.round(srcW * scale));
-            const h = Math.max(1, Math.round(srcH * scale));
+            const tall = srcH / srcW >= 2.5 && srcH > MAX_IMAGE_EDGE;
+            let w;
+            let h;
+            if (tall) {
+              // 长截图（聊天记录之类）：按宽度缩放，不按长边压成一条细线
+              const maxW = Math.min(1600, srcW);
+              let scale = Math.min(1, maxW / srcW);
+              w = Math.max(1, Math.round(srcW * scale));
+              h = Math.max(1, Math.round(srcH * scale));
+              const maxTallHeight = 30000;
+              if (h > maxTallHeight) {
+                const shrink = maxTallHeight / h;
+                w = Math.max(1, Math.round(w * shrink));
+                h = maxTallHeight;
+              }
+            } else {
+              const scale = Math.min(1, MAX_IMAGE_EDGE / Math.max(srcW, srcH));
+              w = Math.max(1, Math.round(srcW * scale));
+              h = Math.max(1, Math.round(srcH * scale));
+            }
             const canvas = document.createElement("canvas");
             canvas.width = w;
             canvas.height = h;
             const ctx = canvas.getContext("2d");
             ctx.drawImage(img, 0, 0, w, h);
             let blob = null;
-            try {
-              blob = await canvasToBlob(canvas, "image/webp", IMAGE_QUALITY);
-            } catch (error) {
-              blob = null;
-            }
-            if (!blob || blob.type !== "image/webp") {
-              blob = await canvasToBlob(canvas, "image/png");
+            if (tall) {
+              // webp 单边上限 16383，长截图用 jpg 存才不会被压小
+              try {
+                blob = await canvasToBlob(canvas, "image/jpeg", 0.92);
+              } catch (error) {
+                blob = null;
+              }
+              if (!blob || blob.type !== "image/jpeg") {
+                blob = await canvasToBlob(canvas, "image/png");
+              }
+            } else {
+              try {
+                blob = await canvasToBlob(canvas, "image/webp", IMAGE_QUALITY);
+              } catch (error) {
+                blob = null;
+              }
+              if (!blob || blob.type !== "image/webp") {
+                blob = await canvasToBlob(canvas, "image/png");
+              }
             }
             resolve(blob);
           } catch (error) {
