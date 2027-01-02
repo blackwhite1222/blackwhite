@@ -497,6 +497,20 @@ window.STAR_MEMORIES = {
           ]
         },
         {
+          "id": "e-myamyigjyhq",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "吾辈心里有道无形的厚障壁，吾辈始终孤僻啊。可吾辈总不自觉对有联系的人生出好感，再喜欢上，吾辈孤独了吗，压抑了吧，对异性尤其这样，想要骗吾辈会很简单又很难吧"
+            },
+            {
+              "type": "image",
+              "src": "assets/notes/img-myamyr1ktk4.webp",
+              "alt": "A305366639622BD1995BBA7808A95156"
+            }
+          ]
+        },
+        {
           "id": "e-myamum7yd4r",
           "blocks": [
             {
@@ -512,20 +526,6 @@ window.STAR_MEMORIES = {
             {
               "type": "text",
               "text": "吾辈想正因吾辈被动，吾辈与你的联系才会断开吧。不过，吾辈觉得这是好的，你不用面对吾辈这样一个麻烦。偷拍是很不礼貌的行为呢，艺术节拍的你的照片，然后发给你，吾辈再躲起来，让你不知道吾辈是谁——毕竟我们没见过面。吾辈真的调皮呢。\n吾辈真的很恶心，简单认识聊过一两句的人吾辈也能很轻易喜欢上，所以说对你没有那方面的好感是不可能的。吾辈也太，多心了。"
-            }
-          ]
-        },
-        {
-          "id": "e-myamyigjyhq",
-          "blocks": [
-            {
-              "type": "text",
-              "text": "吾辈心里有道无形的厚障壁，吾辈始终孤僻啊。可吾辈总不自觉对有联系的人生出好感，再喜欢上，吾辈孤独了吗，压抑了吧，对异性尤其这样，想要骗吾辈会很简单又很难吧"
-            },
-            {
-              "type": "image",
-              "src": "assets/notes/img-myamyr1ktk4.webp",
-              "alt": "A305366639622BD1995BBA7808A95156"
             }
           ]
         }
@@ -547,8 +547,8 @@ window.STAR_MEMORIES = {
       ],
       "order": [
         "e:e-myanrjp521w",
-        "e:e-myamum7yd4r",
         "e:e-myamyigjyhq",
+        "e:e-myamum7yd4r",
         "n:n-myaq1z77stg"
       ]
     },
