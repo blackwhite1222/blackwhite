@@ -349,9 +349,57 @@ window.STAR_MEMORIES = {
       "tags": [
         "未完成"
       ],
-      "entries": [],
-      "notes": [],
-      "order": []
+      "entries": [
+        {
+          "id": "e-mydycfzzmlp",
+          "blocks": []
+        }
+      ],
+      "notes": [
+        {
+          "id": "n-mye0ovqkpp9",
+          "title": "直播时期",
+          "blocks": [
+            {
+              "type": "video",
+              "src": "assets/videos/9d62ccaf1f1302abf09ca75937bd99cc.mp4",
+              "quality": "480"
+            },
+            {
+              "type": "video",
+              "src": "assets/videos/f1fa89424a44d53d4cfa9c3d3f1151ec.mp4",
+              "quality": "480"
+            }
+          ],
+          "background": "assets/notes/img-mye0u8lhj5y.webp",
+          "uncounted": true
+        },
+        {
+          "id": "n-mye1hlxjhe3",
+          "title": "吵架",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "assets/notes/img-mye1ja003wn.jpg",
+              "alt": "8820885ED9B101F2A0A286895F890560",
+              "large": true
+            },
+            {
+              "type": "image",
+              "src": "assets/notes/img-mye1j9ld88a.jpg",
+              "alt": "010234D9083E03735395735E91850277",
+              "large": true
+            }
+          ],
+          "background": "assets/notes/img-mye1k78nvrp.webp",
+          "uncounted": true
+        }
+      ],
+      "order": [
+        "e:e-mydycfzzmlp",
+        "n:n-mye0ovqkpp9",
+        "n:n-mye1hlxjhe3"
+      ]
     },
     {
       "id": "p-my90zyj7s10",
@@ -412,9 +460,97 @@ window.STAR_MEMORIES = {
       "tags": [
         "未完成"
       ],
-      "entries": [],
-      "notes": [],
-      "order": []
+      "entries": [
+        {
+          "id": "e-mye1xbdct63",
+          "blocks": []
+        }
+      ],
+      "notes": [
+        {
+          "id": "n-mye2ke6mlfd",
+          "title": "聊天记录",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "assets/notes/img-mye2ocq672n.jpg",
+              "alt": "8EAD1A2DA6CDA59A4CFE580D4CB932B6",
+              "large": true
+            },
+            {
+              "type": "image",
+              "src": "assets/notes/img-mye2og3k33i.jpg",
+              "alt": "FE48A5C33F5021C55F0AA8C163226908",
+              "large": true
+            },
+            {
+              "type": "image",
+              "src": "assets/notes/img-mye2odzv0k1.jpg",
+              "alt": "0086D4EDECC605AB76AEDEB8FA8EB11F",
+              "large": true
+            },
+            {
+              "type": "image",
+              "src": "assets/notes/img-mye2ofhrf80.jpg",
+              "alt": "E303732DD63994E1BCF39E25F57FF53D",
+              "large": true
+            },
+            {
+              "type": "image",
+              "src": "assets/notes/img-mye2oeqivol.jpg",
+              "alt": "BC24874B465F7BF918E13F1CC2106062",
+              "large": true
+            },
+            {
+              "type": "image",
+              "src": "assets/notes/img-mye2odbq2rl.jpg",
+              "alt": "71E84B7FA12EAF7C7B9484F94C8B25F5",
+              "large": true
+            },
+            {
+              "type": "image",
+              "src": "assets/notes/img-mye2oeyi7mx.jpg",
+              "alt": "D745069BE3A0464CAEFCABF41D8FC7C7",
+              "large": true
+            }
+          ],
+          "background": "",
+          "uncounted": true
+        },
+        {
+          "id": "n-mye2y704aal",
+          "title": "杂论",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "assets/notes/img-mye2ydly4ad.webp",
+              "alt": "117AA322B43323DC944BD5E9AC5858AF"
+            },
+            {
+              "type": "image",
+              "src": "assets/notes/img-mye2ydqnrjo.webp",
+              "alt": "DCE61E690281E652F615E5482BE4AF9C"
+            },
+            {
+              "type": "image",
+              "src": "assets/notes/img-mye2ydtsapx.webp",
+              "alt": "DDAD879E22A8A460772FD6B322CCD3B7"
+            },
+            {
+              "type": "image",
+              "src": "assets/notes/img-mye2ydocene.webp",
+              "alt": "C760C6DDC4EE80A75E8439F15F2DE509"
+            }
+          ],
+          "background": "",
+          "uncounted": true
+        }
+      ],
+      "order": [
+        "e:e-mye1xbdct63",
+        "n:n-mye2ke6mlfd",
+        "n:n-mye2y704aal"
+      ]
     },
     {
       "id": "p-my914dnafnu",
@@ -749,8 +885,24 @@ window.STAR_MEMORIES = {
         "未完成"
       ],
       "entries": [],
-      "notes": [],
-      "order": []
+      "notes": [
+        {
+          "id": "n-mye1lc6qu5w",
+          "title": "服务器与你",
+          "blocks": [
+            {
+              "type": "image",
+              "src": "assets/notes/img-mye1m3tocnx.webp",
+              "alt": "F2B58C26C881C998E0FD3124DC5E0B9F"
+            }
+          ],
+          "background": "assets/notes/img-mye1mm6yxr7.webp",
+          "uncounted": true
+        }
+      ],
+      "order": [
+        "n:n-mye1lc6qu5w"
+      ]
     },
     {
       "id": "p-my90v28eeid",
@@ -1242,6 +1394,28 @@ window.STAR_MEMORIES = {
     {
       "id": "p-mydfix1sy12",
       "name": "xd",
+      "note": "",
+      "tags": [
+        "未完成"
+      ],
+      "entries": [],
+      "notes": [],
+      "order": []
+    },
+    {
+      "id": "p-mydykmfg6y1",
+      "name": "俊达恋歌",
+      "note": "",
+      "tags": [
+        "未完成"
+      ],
+      "entries": [],
+      "notes": [],
+      "order": []
+    },
+    {
+      "id": "p-mydykupj1e6",
+      "name": "小柿",
       "note": "",
       "tags": [
         "未完成"
